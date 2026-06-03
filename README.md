@@ -16,7 +16,7 @@ Internet In A Box explores a different appraoch:
 
 > "What if communication and file sharing had to work inside a local network?"
 
-example:
+example uses:
 
 - College bhavan and campus networks
 - Classrooms and study groups
@@ -36,7 +36,8 @@ Users can join a room with only a username and can immediately start participati
 - Room based chat 
 - WebSocket powered messaging
 - Join and leave notifications
-- Offline LAN operation
+- Works entirely on LAN without internet
+- SQLite backed storage (Persistent chat history via SQLite)
 
 ### Community Features
 
@@ -45,6 +46,7 @@ Users can join a room with only a username and can immediately start participati
 - Delete owned rooms
 - Room ownership tracking
 - Room moderation like hiding and reporting users
+- Online users list in rooms
 
 ### File Sharing
 
@@ -57,13 +59,9 @@ Users can join a room with only a username and can immediately start participati
 
 - Search previously shared documents
 - Meaning based search instead of keyword matching
+- Powered by sentence-transformers running locally
 - Room scoped search results
 - ChromaDB vector storage
-
-### Persistence
-
-- SQLite backed storage
-- Persistent rooms, messages, file metadata, reports
 
 ### Moderation
 
@@ -76,42 +74,32 @@ Users can join a room with only a username and can immediately start participati
 
 ## Architecture
 
-The system is split into two backend services.
+Two backend services running on the same machine.
 
 ```text
-React Frontend
-       │
-       │  WebSocket + HTTP
-       ▼
-Node.js + Express
-       │
- ┌─────┴─────┐
- │           │
- ▼           ▼
-SQLite    FastAPI Service
-                │
-                ▼
-            ChromaDB
+React Frontend (Vite)
+        │
+        │  WebSocket + HTTP REST
+        ▼
+Node.js + Express  ──────────  SQLite
+        │                      (messages, files,
+        │  HTTP                 rooms, reports)
+        ▼
+FastAPI + sentence-transformers
+        │
+        ▼
+ChromaDB (local vector storage)
+        │
+        ▼
+  uploads/ (files on disk)
 ```
 
-### Node.js + Express
+**Node.js** handles all realtime communication (WebSockets), file uploads,
+room management, and SQLite persistence.
 
-Responsible for:
-
-- WebSocket communication
-- Room management
-- File uploads
-- SQLite persistence
-- REST API endpoints
-
-### FastAPI
-
-Responsible for:
-
-- PDF text extraction
-- Embedding generation
-- Semantic search
-- ChromaDB interaction
+**FastAPI** handles everything AI — text extraction from PDFs, embedding
+generation using a local model (~80MB, runs on CPU, no internet), and
+vector similarity search via ChromaDB.
 
 ---
 
@@ -146,27 +134,31 @@ Responsible for:
 ```text
 frontend/
 ├── src/
-│   ├── components/
-│   ├── hooks/
-│   ├── pages/
-│   ├── services/
-│   └── utils/
-
+│   ├── components/    UI components
+│   ├── hooks/         useWebSocket, useSession, useHiddenUsers, useIsMobile
+│   ├── pages/         LobbyPage, ChatPage
+│   └── services/      websocketService.js
 backend/
-├── routes/
-├── repositories/
-├── services/
-├── websocket/
-├── storage/
-├── uploads/
-└── app/
+├── handlers/          WebSocket message handlers
+├── routes/            Express REST routes
+├── repositories/      SQLite data access layer
+├── services/          Room deletion cascade
+├── websocket/         WS server and room management
+├── storage/           SQLite schema and connection
+├── config/            multer configuration
+├── uploads/           Uploaded files (gitignored)
+└── app/               FastAPI Python service
+├── embedding/     sentence-transformers wrapper
+├── indexing/      PDF extraction + ChromaDB
+├── models/        Pydantic schemas
+└── search/        FastAPI routes
 ```
 
 ---
 
 ## Running the Project
 
-### Backend
+### 1. Backend
 
 ```bash
 cd backend
@@ -174,15 +166,12 @@ npm install
 npm run dev
 ```
 
-Server runs on:
+Runs on `http://0.0.0.0:8080`
 
-```text
-http://localhost:8080
-```
 
 ---
 
-### Semantic Search Service
+### 2. Semantic Search Service
 
 ```bash
 cd backend
@@ -190,21 +179,37 @@ python -m venv venv
 
 # Windows
 venv\Scripts\activate
+# Mac/Linux
+source venv/bin/activate
 
 pip install -r requirements.txt
 
-uvicorn app.main:app --host 0.0.0.0 --port 8001
+uvicorn app.main:app --host 0.0.0.0 --port 8001 --reload
+
+First run downloads the embedding model (~80MB). Subsequent runs use cache.
 ```
 
 ---
 
-### Frontend
+### 3. Frontend
 
 ```bash
 cd frontend
 npm install
-npm run dev
+npm run dev -- --host
+
 ```
+open the Network URL
+open the same in another device connected with the same wifi
+
+wifi network/data (not the wifi) can be turned off once the url are open.
+
+If the network URL does not work on other device then do this:
+
+Find your machine's local IP (run `ipconfig` on Windows, `ifconfig` on Mac/Linux).
+
+Open `http://<your-local-ip>:5173` on any device connected to the same network.
+
 
 ---
 
@@ -270,6 +275,6 @@ This allows search based on meaning rather than exact keywords.
 
 ### Semantic Search
 
-<!-- ![Search Screenshot](screenshots/search.png) -->
+![Search Screenshot](screenshots/Screenshot%202026-06-03%20165638.png)
 
 ---
