@@ -1,0 +1,44 @@
+# ── Node ─────────────────────────────────────────────────────────
+node_modules/
+
+# ── Python ───────────────────────────────────────────────────────
+venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+build/
+
+# ── Database (persisted data, should not be in git) ──────────────
+backend/data/
+backend/chroma_db/
+
+# ── Uploaded files (user content, not source code) ───────────────
+backend/uploads/
+
+# ── Python model cache (downloaded automatically on first run) ────
+# sentence-transformers downloads ~80MB model here
+# no need to commit it
+backend/.cache/
+.cache/
+
+# ── OS files ─────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ── Editor ───────────────────────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# ── Logs ─────────────────────────────────────────────────────────
+*.log
+npm-debug.log*
+
+# ── Build output ─────────────────────────────────────────────────
+frontend/dist/
