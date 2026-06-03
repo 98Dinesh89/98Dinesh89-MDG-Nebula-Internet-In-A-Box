@@ -64,21 +64,15 @@ db.exec(`
     ON reports(reported_username);
 `);
 
-// Migration: add creator_username to rooms if it doesn't exist yet.
-// This handles the case where the table was created by an earlier version
-// of the app that didn't have this column.
-// ALTER TABLE ADD COLUMN is safe to run multiple times — it only fails
-// if the column already exists, so we catch and ignore that error.
+
 try {
   db.exec(`ALTER TABLE rooms ADD COLUMN creator_username TEXT NOT NULL DEFAULT 'system'`);
   logger.info("Migration: added creator_username to rooms");
 } catch {
-  // Column already exists — this is expected on all runs after the first
+ 
 }
 
-// Seed default rooms with 'system' as creator.
-// INSERT OR IGNORE means this is safe to run on every startup —
-// existing rows are never touched.
+
 const insertRoom = db.prepare(`
   INSERT OR IGNORE INTO rooms (name, creator_username) VALUES (?, ?)
 `);

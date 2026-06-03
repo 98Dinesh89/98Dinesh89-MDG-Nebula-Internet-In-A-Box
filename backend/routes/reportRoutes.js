@@ -8,8 +8,7 @@ const insertReport = db.prepare(`
   VALUES (@reporter_username, @reported_username, @room_name, @reason)
 `);
 
-// POST /api/report
-// Body: { reporterUsername, reportedUsername, room, reason }
+
 router.post("/report", (req, res) => {
   const { reporterUsername, reportedUsername, room, reason } = req.body;
 

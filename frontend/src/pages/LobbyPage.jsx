@@ -82,7 +82,7 @@ export default function LobbyPage({ onJoin, savedSession, liveRooms, onRoomsChan
         border:          "1px solid var(--border)",
       }}>
 
-        {/* Header */}
+        {}
         <div style={{ marginBottom: 28 }}>
           <div style={{ fontWeight: 700, fontSize: "var(--text-lg)", color: "var(--text)" }}>
             Internet In A Box
@@ -92,7 +92,7 @@ export default function LobbyPage({ onJoin, savedSession, liveRooms, onRoomsChan
           </div>
         </div>
 
-        {/* Username */}
+        {}
         <label style={{
           display:      "block",
           fontSize:     "var(--text-xs)",
@@ -128,7 +128,7 @@ export default function LobbyPage({ onJoin, savedSession, liveRooms, onRoomsChan
           onBlur={(e)  => e.target.style.borderColor = "var(--border)"}
         />
 
-        {/* Rooms header */}
+        {}
         <div style={{
           display:        "flex",
           justifyContent: "space-between",
@@ -161,7 +161,7 @@ export default function LobbyPage({ onJoin, savedSession, liveRooms, onRoomsChan
           </button>
         </div>
 
-        {/* Room list */}
+        {}
         <div style={{
           marginBottom: 20,
           maxHeight:    260,
@@ -190,7 +190,7 @@ export default function LobbyPage({ onJoin, savedSession, liveRooms, onRoomsChan
           )}
         </div>
 
-        {/* Last session */}
+        {}
         {savedSession?.username && savedSession?.room && (
           <div style={{
             fontSize:        "var(--text-xs)",

@@ -20,9 +20,7 @@ export function useSession() {
     setSessionState(s);
   };
 
-  // Only clears the room — username stays in localStorage.
-  // When LobbyPage mounts next time, it reads the saved username
-  // and pre-fills it so the user only needs to pick a room.
+
   const clearSession = () => {
     const current = (() => {
       try {
@@ -33,7 +31,7 @@ export function useSession() {
       }
     })();
 
-    // Keep username, remove room
+  
     const updated = { username: current?.username ?? "", room: null };
     localStorage.setItem(SESSION_KEY, JSON.stringify(updated));
     setSessionState(updated);

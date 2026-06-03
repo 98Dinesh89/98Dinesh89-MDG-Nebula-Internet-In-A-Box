@@ -5,7 +5,7 @@
 }
 
 :root {
-  /* Colors */
+
 
 /* Backgrounds */
 --bg:         #e4e4e4;
@@ -34,7 +34,7 @@
   --danger-bg:       #3f9235;
   --danger-border:   #777777;
 
-  /* Typography */
+  /* Text */
   --font:            'IBM Plex Sans', system-ui, sans-serif;
 
   --text-xs:         11px;
@@ -57,43 +57,40 @@ html, body, #root {
   font-family: var(--font);
   font-size: var(--text-base);
   -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;           /* mobile: prevent horizontal scroll */
+  overflow-x: hidden;           
 }
 
-/* Scrollbar — subtle and consistent */
+
 ::-webkit-scrollbar       { width: 5px; }
 ::-webkit-scrollbar-track { background: transparent; }
 ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 10px; }
 ::-webkit-scrollbar-thumb:hover { background: var(--text-light); }
 
-/* Global button reset */
+
 button {
   font-family: var(--font);
   cursor: pointer;
 }
 
-/* Global input reset */
+
 input, textarea {
   font-family: var(--font);
   color: var(--text);
 }
 
-/* Global anchor reset */
+
 a {
   color: inherit;
 }
 
-/* ── Mobile fixes ───────────────────────────────────────────────── */
+
 @media (max-width: 600px) {
 
-  /* Prevent any element from causing horizontal scroll */
   body, #root {
     overflow-x: hidden;
     max-width: 100vw;
   }
-
-  /* Tighten default padding on mobile */
   input, textarea {
-    font-size: 16px; /* prevents iOS zoom on focus */
+    font-size: 16px; 
   }
 }

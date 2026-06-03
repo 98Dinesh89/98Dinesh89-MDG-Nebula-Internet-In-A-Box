@@ -72,14 +72,14 @@ export function handleFileUpload(req, res) {
     timestamp: new Date().toISOString(),
   };
 
-  // Broadcast via WebSocket
+ 
   const roomMap = rooms.get(room);
   if (roomMap) {
     roomMap.forEach((clientWs) => clientWs.send(JSON.stringify(fileMeta)));
     logger.info(`[${room}] ${username} shared ${req.file.originalname}`);
   }
 
-  // Persist file metadata to SQLite
+  
   saveFile({
     room,
     username,
@@ -91,7 +91,7 @@ export function handleFileUpload(req, res) {
     timestamp: fileMeta.timestamp,
   });
 
-  // Index for semantic search (fire and forget)
+  
   indexFile(req, fileMeta);
 
   res.json({ ok: true, ...fileMeta });

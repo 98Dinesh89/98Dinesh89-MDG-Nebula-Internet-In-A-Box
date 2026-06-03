@@ -7,7 +7,7 @@ import { ensureRoom }        from "../repositories/roomRepo.js";
 export function handleRoomJoin(ws, msg, rooms, clientMap) {
   const { username, room } = msg;
 
-  // Remove from old room if switching
+ 
   const existing = clientMap.get(ws);
   if (existing) {
     const oldRoom = rooms.get(existing.room);
@@ -34,8 +34,7 @@ export function handleRoomJoin(ws, msg, rooms, clientMap) {
 
   logger.info(`${username} joined ${room}`);
 
-  // Fetch messages and files separately, merge and sort by timestamp
-  // so files appear in the correct position relative to messages
+  
   const messages = getHistory(room);
   const files    = getFilesByRoomName(room);
 
@@ -51,14 +50,14 @@ export function handleRoomJoin(ws, msg, rooms, clientMap) {
     }));
   }
 
-  // Confirm join to this user
+ 
   ws.send(JSON.stringify({
     type:      "system",
     text:      `You joined #${room}`,
     timestamp: new Date().toISOString(),
   }));
 
-  // Announce to everyone else
+  
   const joinMsg = JSON.stringify({
     type:      "room_join",
     username,

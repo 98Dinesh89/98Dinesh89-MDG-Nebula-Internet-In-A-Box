@@ -7,8 +7,7 @@ export default function App() {
   const { session, saveSession, clearSession } = useSession();
   const [joined, setJoined] = useState(!!(session?.username && session?.room));
 
-  // liveRooms: updated by room_created / room_deleted WebSocket events
-  // so LobbyPage always has a fresh list without polling
+ 
   const [liveRooms, setLiveRooms] = useState(null);
 
   const handleJoin = ({ username, room }) => {
@@ -21,7 +20,7 @@ export default function App() {
     setJoined(false);
   };
 
-  // Called by ChatPage when it receives a room_created or room_deleted event
+  
   const handleRoomEvent = (event) => {
     if (!liveRooms) return;
 

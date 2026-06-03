@@ -42,7 +42,7 @@ export default function RoomBrowser({
               if (!isSelected) e.currentTarget.style.backgroundColor = "var(--bg)";
             }}
           >
-            {/* Left */}
+            {}
             <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
               <span style={{
                 fontSize:   "var(--text-base)",
@@ -61,7 +61,7 @@ export default function RoomBrowser({
               )}
             </div>
 
-            {/* Right */}
+            {}
             <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
               <div style={{ display: "flex", alignItems: "center", gap: 5 }}>
                 <span style={{

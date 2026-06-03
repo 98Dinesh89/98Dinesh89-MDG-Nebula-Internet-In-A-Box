@@ -27,10 +27,10 @@ export function handleChat(ws, msg, rooms, clientMap) {
     timestamp: msg.timestamp || new Date().toISOString(),
   };
 
-  // Broadcast to everyone in the room
+
   roomMap.forEach((clientWs) => clientWs.send(JSON.stringify(outgoing)));
 
-  // Persist to SQLite — synchronous, fast, never blocks WS
+
   saveMessage({
     room,
     username:  msg.username,

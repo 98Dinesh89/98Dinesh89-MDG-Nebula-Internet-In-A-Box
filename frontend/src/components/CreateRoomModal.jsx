@@ -32,7 +32,7 @@ export default function CreateRoomModal({ onClose, onCreate, username }) {
   };
 
   return (
-    // Backdrop
+    
     <div
       onClick={onClose}
       style={{
@@ -45,7 +45,7 @@ export default function CreateRoomModal({ onClose, onCreate, username }) {
         zIndex:          100,
       }}
     >
-      {/* Modal — stop click propagating to backdrop */}
+      {}
       <div
         onClick={(e) => e.stopPropagation()}
         style={{

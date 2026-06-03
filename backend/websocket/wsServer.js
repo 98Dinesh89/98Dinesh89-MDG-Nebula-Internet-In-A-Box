@@ -3,15 +3,12 @@ import { handleMessage }   from "../handlers/messageHandler.js";
 import { listRooms }       from "../repositories/roomRepo.js";
 import logger              from "../utils/logger.js";
 
-// rooms: Map<roomName, Map<username, WebSocket>>
-// This is rebuilt from SQLite on every server startup.
-// SQLite is the source of truth — this Map is just the live connection cache.
+
 export const rooms = new Map();
 
 export const clientMap = new Map();
 
-// Load all persisted rooms from SQLite into the in-memory Map.
-// Called once on startup so existing rooms are immediately joinable.
+
 export function loadRoomsFromDB() {
   const dbRooms = listRooms();
   dbRooms.forEach((room) => {
@@ -22,8 +19,7 @@ export function loadRoomsFromDB() {
   logger.info(`Loaded ${dbRooms.length} rooms from database`);
 }
 
-// Broadcast a message to every connected client across all rooms.
-// Used for room_created and room_deleted events so all lobbies update.
+
 export function broadcastToAll(msgObject) {
   const outgoing = JSON.stringify(msgObject);
   rooms.forEach((roomMap) => {
@@ -45,7 +41,7 @@ export function broadcastUserList(room, roomsMap) {
 }
 
 export function initWebSocketServer(httpServer) {
-  // Load rooms from DB before accepting any connections
+ 
   loadRoomsFromDB();
 
   const wss = new WebSocketServer({ server: httpServer });

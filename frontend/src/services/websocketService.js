@@ -3,7 +3,7 @@ const WS_URL = `ws://${window.location.hostname}:8080`;
 let socket = null;
 
 export function connect(onMessage, onStatusChange, onOpen) {
-  // If a socket exists but is in CLOSING or CLOSED state, clean it up first
+  
   if (socket) {
     if (socket.readyState === WebSocket.OPEN) return;
     socket.onopen    = null;
@@ -19,8 +19,7 @@ export function connect(onMessage, onStatusChange, onOpen) {
   socket.onopen = () => {
     console.log("[WS] Connected");
     onStatusChange("connected");
-    // onOpen is called HERE, inside onopen, so the socket is
-    // guaranteed to be fully open when we try to send room_join.
+    
     if (onOpen) onOpen();
   };
 

@@ -8,15 +8,14 @@ function formatTime(iso) {
   });
 }
 
-// Single colored dot — no text, no percentage, no bar.
-// Green = strong match, orange = moderate, red = weak
+
 function MatchDot({ score }) {
   const color = score >= 70 ? "var(--success)"
               : score >= 40 ? "#d97706"
               : "var(--danger)";
   return (
     <span
-      title={`Relevance: ${score}%`}   // visible on hover for devs, hidden from casual users
+      title={`Relevance: ${score}%`}  
       style={{
         display:         "inline-block",
         width:           9,
@@ -29,8 +28,7 @@ function MatchDot({ score }) {
   );
 }
 
-// Cleans up preview text — removes excess whitespace and newlines
-// that come from PDF extraction, keeps it to one readable line
+
 function cleanSnippet(text, maxLen = 160) {
   if (!text) return null;
   const cleaned = text.replace(/\s+/g, " ").trim();
@@ -40,7 +38,7 @@ function cleanSnippet(text, maxLen = 160) {
     : cleaned;
 }
 
-// File type badge label
+
 function typeBadge(fileType) {
   if (!fileType) return "FILE";
   if (fileType.startsWith("image/"))     return "IMAGE";
@@ -68,7 +66,7 @@ export default function SearchResults({ results, query, onClose }) {
       fontFamily:      "var(--font)",
     }}>
 
-      {/* Header */}
+      {}
       <div style={{
         display:         "flex",
         justifyContent:  "space-between",
@@ -112,7 +110,7 @@ export default function SearchResults({ results, query, onClose }) {
         </button>
       </div>
 
-      {/* Results */}
+      {}
       <div style={{
         flex:      1,
         overflowY: "auto",
@@ -143,7 +141,7 @@ export default function SearchResults({ results, query, onClose }) {
                   backgroundColor: "var(--bg)",
                 }}
               >
-                {/* Top row: filename + type badge + match dot */}
+                {}
                 <div style={{
                   display:        "flex",
                   justifyContent: "space-between",
@@ -181,11 +179,11 @@ export default function SearchResults({ results, query, onClose }) {
                     </span>
                   </div>
 
-                  {/* Match dot — no number, no bar */}
+                  {}
                   <MatchDot score={r.relevance} />
                 </div>
 
-                {/* Snippet — the "why this result" moment */}
+                {}
                 {snippet && (
                   <div style={{
                     fontSize:     "var(--text-sm)",
@@ -194,7 +192,7 @@ export default function SearchResults({ results, query, onClose }) {
                     marginBottom: 10,
                     paddingLeft:  10,
                     borderLeft:   "2px solid var(--border)",
-                    // Clamp to 3 lines on mobile
+                    
                     display:             "-webkit-box",
                     WebkitLineClamp:     3,
                     WebkitBoxOrient:     "vertical",
@@ -204,7 +202,7 @@ export default function SearchResults({ results, query, onClose }) {
                   </div>
                 )}
 
-                {/* Bottom row: meta + action */}
+                {}
                 <div style={{
                   display:    "flex",
                   alignItems: "center",

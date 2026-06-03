@@ -57,7 +57,7 @@ export default function FileUpload({ username, room, disabled }) {
       borderTop:       "1px solid var(--border)",
       padding:         "7px 14px",
       display:         "flex",
-      // On mobile: stack vertically when there's feedback to show
+      
       flexDirection:   isMobile && feedback ? "column" : "row",
       alignItems:      isMobile && feedback ? "stretch" : "center",
       gap:             8,
@@ -81,7 +81,7 @@ export default function FileUpload({ username, room, disabled }) {
           whiteSpace:      "nowrap",
           overflow:        "hidden",
           textOverflow:    "ellipsis",
-          // On mobile, make it slightly taller for easier tapping
+          
           minHeight:       isMobile ? 38 : "auto",
           display:         "flex",
           alignItems:      "center",
@@ -94,7 +94,7 @@ export default function FileUpload({ username, room, disabled }) {
             : "Drop a file or click to share"}
       </div>
 
-      {/* Feedback — inline on desktop, below on mobile */}
+      {}
       {feedback && (
         <div style={{
           fontSize:        "var(--text-xs)",
@@ -102,8 +102,7 @@ export default function FileUpload({ username, room, disabled }) {
           color:           feedback.ok ? "var(--success)" : "var(--danger)",
           flexShrink:      0,
           whiteSpace:      "nowrap",
-          // On desktop: fixed width keeps layout stable
-          // On mobile: full width below the drop zone
+          
           width:           isMobile ? "100%" : 120,
           textAlign:       isMobile ? "left" : "right",
         }}>

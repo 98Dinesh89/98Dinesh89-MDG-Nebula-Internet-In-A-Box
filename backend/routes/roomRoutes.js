@@ -10,7 +10,7 @@ import { rooms, broadcastToAll } from "../websocket/wsServer.js";
 
 const router = Router();
 
-// GET /api/rooms
+
 router.get("/rooms", (_req, res) => {
   const dbRooms = listRooms();
   const result  = dbRooms.map((room) => {
@@ -26,7 +26,7 @@ router.get("/rooms", (_req, res) => {
   res.json({ ok: true, rooms: result });
 });
 
-// POST /api/rooms
+
 router.post("/rooms", (req, res) => {
   const { name, creatorUsername } = req.body;
 
@@ -59,7 +59,7 @@ router.post("/rooms", (req, res) => {
   res.json({ ok: true, name: clean });
 });
 
-// DELETE /api/rooms/:name
+
 router.delete("/rooms/:name", async (req, res) => {
   const { name }               = req.params;
   const { requestingUsername } = req.body;
@@ -82,16 +82,13 @@ router.delete("/rooms/:name", async (req, res) => {
     return res.status(403).json({ error: result.error });
   }
 
-  // ── CRITICAL ORDER ────────────────────────────────────────────
-  // Broadcast BEFORE removing from the Map.
-  // broadcastToAll iterates the rooms Map — if we delete first,
-  // the users in this room are already gone and nobody gets notified.
+
   broadcastToAll({
     type: "room_deleted",
     name,
   });
 
-  // NOW remove from memory AFTER broadcast has been sent
+ 
   rooms.delete(name);
 
   res.json({ ok: true });

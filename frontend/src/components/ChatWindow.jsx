@@ -26,7 +26,7 @@ export default function ChatWindow({ messages, currentUser, isHidden }) {
         const isMe   = msg.username === currentUser;
         const isFile = msg.type === "file_meta";
 
-        // History separator
+        
         if (msg.type === "history_separator") {
           return (
             <div key={i} style={{
@@ -48,7 +48,7 @@ export default function ChatWindow({ messages, currentUser, isHidden }) {
           );
         }
 
-        // System / join / leave
+        
         if (msg.type !== "chat" && msg.type !== "file_meta") {
           return (
             <div key={i} style={{
@@ -67,7 +67,7 @@ export default function ChatWindow({ messages, currentUser, isHidden }) {
           );
         }
 
-        // Chat or file
+        
         return (
           <div key={i} style={{
             display:       "flex",
@@ -98,7 +98,7 @@ export default function ChatWindow({ messages, currentUser, isHidden }) {
                   ? "1px solid var(--accent-border)"
                   : "1px solid var(--border)",
               maxWidth:   "78%",
-              fontSize:   "var(--text-md)",    // ← Task 1: was 14px, now 15px
+              fontSize:   "var(--text-md)",    
               color:      "var(--text)",
               lineHeight: 1.55,
             }}>

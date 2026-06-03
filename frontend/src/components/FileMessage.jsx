@@ -4,7 +4,7 @@ function formatBytes(bytes) {
   return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
 }
 
-// Returns a clean display label instead of the raw filename
+
 function getDisplayLabel(fileType, fileName) {
   if (fileType?.startsWith("image/"))      return "Image shared";
   if (fileType === "application/pdf")      return "PDF shared";
@@ -12,13 +12,13 @@ function getDisplayLabel(fileType, fileName) {
   if (fileType?.startsWith("audio/"))      return "Audio shared";
   if (fileType?.includes("zip") ||
       fileType?.includes("compressed"))    return "Archive shared";
-  // For named documents keep the name but truncate if too long
+ 
   if (fileName && fileName.length > 28)
     return fileName.slice(0, 25) + "…";
   return fileName || "File shared";
 }
 
-// SVG icons — no emoji, clean shapes
+
 function ImageIcon() {
   return (
     <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
@@ -152,7 +152,7 @@ export default function FileMessage({ msg }) {
     );
   }
 
-  // Generic file
+ 
   return (
     <div style={cardStyle}>
       <div style={iconWrapStyle("var(--text-muted)", "var(--bg-hover)")}>

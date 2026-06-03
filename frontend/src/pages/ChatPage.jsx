@@ -24,7 +24,7 @@ export default function ChatPage({ username, room, onLeave, onRoomEvent }) {
   const [kicked,          setKicked]          = useState(false);
   const [reportTarget,    setReportTarget]    = useState(null);
   const [showHiddenPanel, setShowHiddenPanel] = useState(false);
-  const [showUserList,    setShowUserList]    = useState(false); // mobile: toggle
+  const [showUserList,    setShowUserList]    = useState(false);
   const [roomInfo,        setRoomInfo]        = useState(null);
 
   const isConnected = status === "connected";
@@ -92,7 +92,7 @@ export default function ChatPage({ username, room, onLeave, onRoomEvent }) {
       overflow:        "hidden",
     }}>
 
-      {/* ── Header ───────────────────────────────────────────────── */}
+      {}
       <div style={{
         display:         "flex",
         justifyContent:  "space-between",
@@ -103,10 +103,10 @@ export default function ChatPage({ username, room, onLeave, onRoomEvent }) {
         backgroundColor: "var(--bg)",
         flexShrink:      0,
         gap:             8,
-        minWidth:        0,   // allow flex children to shrink
+        minWidth:        0,  
       }}>
 
-        {/* Left: room name + owner — truncates gracefully */}
+        {}
         <div style={{
           display:    "flex",
           alignItems: "baseline",
@@ -127,7 +127,7 @@ export default function ChatPage({ username, room, onLeave, onRoomEvent }) {
             #{room}
           </div>
 
-          {/* Owner badge — hide on very small screens to save space */}
+          {}
           {!isMobile && roomInfo?.creatorUsername &&
            roomInfo.creatorUsername !== "system" && (
             <div style={{
@@ -144,7 +144,7 @@ export default function ChatPage({ username, room, onLeave, onRoomEvent }) {
             </div>
           )}
 
-          {/* Username — hide on mobile, visible in user list */}
+          {}
           {!isMobile && (
             <div style={{
               fontSize:  "var(--text-xs)",
@@ -157,7 +157,7 @@ export default function ChatPage({ username, room, onLeave, onRoomEvent }) {
           )}
         </div>
 
-        {/* Right: controls */}
+        {}
         <div style={{
           display:    "flex",
           alignItems: "center",
@@ -166,7 +166,7 @@ export default function ChatPage({ username, room, onLeave, onRoomEvent }) {
         }}>
           <StatusBadge status={status} />
 
-          {/* On mobile: show user count button that opens user list panel */}
+          {}
           {isMobile && (
             <button
               onClick={() => setShowUserList(true)}
@@ -219,14 +219,14 @@ export default function ChatPage({ username, room, onLeave, onRoomEvent }) {
         </div>
       </div>
 
-      {/* ── Body ─────────────────────────────────────────────────── */}
+      {}
       <div style={{
         display:  "flex",
         flex:     1,
         overflow: "hidden",
         position: "relative",
       }}>
-        {/* Main chat column */}
+        {}
         <div style={{
           display:       "flex",
           flexDirection: "column",
@@ -266,8 +266,7 @@ export default function ChatPage({ username, room, onLeave, onRoomEvent }) {
           )}
         </div>
 
-        {/* UserList — sidebar on desktop, hidden on mobile
-            (shown via the "N online" button as a modal instead) */}
+        {}
         {!isMobile && (
           <UserList
             users={users}
@@ -277,7 +276,7 @@ export default function ChatPage({ username, room, onLeave, onRoomEvent }) {
           />
         )}
 
-        {/* Kicked overlay */}
+        {}
         {kicked && (
           <div style={{
             position:        "absolute",
@@ -341,7 +340,7 @@ export default function ChatPage({ username, room, onLeave, onRoomEvent }) {
         )}
       </div>
 
-      {/* ── Mobile user list panel (slides in as modal) ──────────── */}
+      {}
       {isMobile && showUserList && (
         <div
           onClick={() => setShowUserList(false)}
@@ -409,7 +408,7 @@ export default function ChatPage({ username, room, onLeave, onRoomEvent }) {
         </div>
       )}
 
-      {/* ── Modals ───────────────────────────────────────────────── */}
+      {}
       {reportTarget && (
         <ReportModal
           reportedUser={reportTarget}

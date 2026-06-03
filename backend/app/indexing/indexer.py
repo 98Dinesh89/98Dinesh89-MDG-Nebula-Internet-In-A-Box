@@ -68,10 +68,10 @@ def delete_by_room(room: str) -> int:
     Returns the count of deleted items.
     """
     try:
-        # Get IDs of all documents in this room first
+        
         results = collection.get(
             where   = {"room": room},
-            include = [],           # we only need IDs
+            include = [],         
         )
         ids = results.get("ids", [])
         if ids:

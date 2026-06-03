@@ -7,19 +7,10 @@ import {
   deleteRoomData,
 } from "../repositories/roomRepo.js";
 
-// Cascade delete a room in the correct order:
-// 1. Verify room exists and requester is the creator
-// 2. Get file paths before deleting DB records
-// 3. Delete physical files from disk
-// 4. Delete ChromaDB embeddings
-// 5. Delete SQLite records (room + messages + files) in one transaction
-//
-// If any step fails, we log the error and continue.
-// We never abort the whole deletion because a file was already removed
-// or ChromaDB was unreachable.
+
 
 export async function deleteRoom(roomName, requestingUsername) {
-  // ── Step 1: verify ownership ──────────────────────────────────
+
   const room = getRoom(roomName);
 
   if (!room) {
@@ -31,10 +22,10 @@ export async function deleteRoom(roomName, requestingUsername) {
     return { ok: false, error: "Only the room creator can delete this room" };
   }
 
-  // ── Step 2: collect file paths before deleting DB records ─────
+
   const filePaths = getFilePathsForRoom(roomName);
 
-  // ── Step 3: delete physical files from disk ───────────────────
+
   let deletedFiles = 0;
   for (const filePath of filePaths) {
     try {
@@ -43,16 +34,16 @@ export async function deleteRoom(roomName, requestingUsername) {
         deletedFiles++;
       }
     } catch (err) {
-      // Log but continue — a missing file shouldn't block room deletion
+      
       logger.warn(`[Delete] Could not delete file ${filePath}: ${err.message}`);
     }
   }
   logger.info(`[Delete] Removed ${deletedFiles} files from disk for #${roomName}`);
 
-  // ── Step 4: delete ChromaDB embeddings ────────────────────────
+ 
   await deleteChromaEmbeddings(roomName);
 
-  // ── Step 5: delete SQLite records in one transaction ─────────
+  
   deleteRoomData(roomName);
   logger.info(`[Delete] Room #${roomName} fully deleted`);
 
@@ -91,7 +82,7 @@ function deleteChromaEmbeddings(roomName) {
     });
 
     req.on("error", () => {
-      // Python service might be down — log and continue
+      
       logger.warn("[Delete] ChromaDB service unreachable, skipping embedding cleanup");
       resolve();
     });

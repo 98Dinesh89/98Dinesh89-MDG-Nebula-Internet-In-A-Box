@@ -1,7 +1,6 @@
 import { useState, useEffect } from "react";
 
-// Threshold matches typical phone viewport width.
-// 600px covers all common phones in portrait orientation.
+
 const MOBILE_BREAKPOINT = 600;
 
 export function useIsMobile() {

@@ -1,5 +1,5 @@
 import { Router } from "express";
-import { upload } from "../config/multerConfig.js";   // ← from its own file now
+import { upload } from "../config/multerConfig.js";   
 import { handleFileUpload } from "../handlers/fileHandler.js";
 
 export const fileRoutes = Router();

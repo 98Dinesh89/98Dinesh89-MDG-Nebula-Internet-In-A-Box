@@ -15,7 +15,7 @@ def extract_text(file_path: str, file_type: str) -> str:
         if file_type.startswith("text/"):
             return _extract_text_file(file_path)
 
-        # Unsupported type — index by filename only (handled in indexer.py)
+      
         return ""
 
     except Exception:
@@ -39,7 +39,7 @@ def _extract_pdf(file_path: str) -> str:
 
 
 def _extract_text_file(file_path: str) -> str:
-    # Try UTF-8 first, fall back to latin-1 for older files
+    
     for encoding in ("utf-8", "latin-1"):
         try:
             with open(file_path, "r", encoding=encoding) as f:
