@@ -91,7 +91,7 @@ export default function FileUpload({ username, room, disabled }) {
           ? "Uploading…"
           : isMobile
             ? "Tap to share a file"
-            : "Drop a file or click to share"}
+            : "Click to share"}
       </div>
 
       {}

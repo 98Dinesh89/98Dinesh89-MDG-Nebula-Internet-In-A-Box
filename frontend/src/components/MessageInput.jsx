@@ -29,7 +29,7 @@ export default function MessageInput({ send, disabled }) {
             handleSend();
           }
         }}
-        placeholder={disabled ? "Connecting…" : "Message #room"}
+        placeholder={disabled ? "Connecting…" : "Message ..."}
         disabled={disabled}
         style={{
           flex:            1,

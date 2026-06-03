@@ -101,7 +101,7 @@ export default function ReportModal({ reportedUser, currentUser, room, onClose }
               Report {reportedUser}
             </div>
             <div style={{ fontSize: 12, color: "#9ca3af", marginBottom: 18 }}>
-              Reports are stored and reviewed by room admins.
+              Reports are stored, dont worry :).
             </div>
 
             <div style={{ fontSize: 12, fontWeight: 600, color: "#374151", marginBottom: 8 }}>

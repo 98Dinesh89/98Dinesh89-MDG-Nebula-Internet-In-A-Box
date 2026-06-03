@@ -88,7 +88,7 @@ export default function LobbyPage({ onJoin, savedSession, liveRooms, onRoomsChan
             Internet In A Box
           </div>
           <div style={{ fontSize: "var(--text-xs)", color: "var(--text-light)", marginTop: 3 }}>
-            Local network · no internet needed
+            no internet needed
           </div>
         </div>
 
